@@ -1,0 +1,130 @@
+{% render 'purelane-assets' %}
+
+<div class="scenes" id="scenes" data-d="1" aria-hidden="true">
+  <div class="scene s1 on"></div>
+  <div class="scene s2"></div>
+  <div class="scene s3"></div>
+  <div class="scene s4"></div>
+  <div class="water" id="water">
+    <div class="wl wl-a"></div>
+    <div class="wl wl-b"></div>
+    <div class="wl wl-c"></div>
+    <div class="wl wl-s"></div>
+  </div>
+  <div class="vig"></div>
+</div>
+
+<section class="hero" data-scene="1">
+  <div class="hero-grid">
+    <div class="badges glass-2" aria-label="{{ section.settings.badges_label | escape }}">
+      {% for block in section.blocks %}
+        {% if block.type == 'badge' %}
+          <div class="badge" {{ block.shopify_attributes }}>
+            <span class="bi">{% render 'purelane-leaf-icon' %}</span>
+            <span>{{ block.settings.text }}</span>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="hero-copy">
+      <h1 class="d1 rv in">{{ section.settings.heading }}</h1>
+      <div class="rule rv rv-d1">
+        <i></i>{% render 'purelane-leaf-icon' %}<i></i>
+      </div>
+      <p class="lede rv rv-d2">{{ section.settings.text }}</p>
+      <div class="hero-cta rv rv-d3">
+        <a class="btn btn-primary" href="{{ section.settings.primary_url }}">{{ section.settings.primary_label }}{% render 'purelane-arrow-icon' %}</a>
+        <a class="btn btn-ghost" href="{{ section.settings.secondary_url }}">{{ section.settings.secondary_label }}</a>
+      </div>
+
+      <div class="badgestrip rv rv-d4">
+        {% for block in section.blocks %}
+          {% if block.type == 'badge' %}
+            <div class="glass-2" {{ block.shopify_attributes }}>
+              {% render 'purelane-leaf-icon' %}
+              {{ block.settings.short_text | default: block.settings.text }}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="hero-prod" id="heroProd">
+      <div class="hstage" id="hstage">
+        <div class="hslide hs1 on" data-n="1">
+          <span class="hp p-kbtl a d1" role="img" aria-label="{{ section.settings.slide_1_alt | escape }}"></span>
+          <div class="glass-2 ptag"><span class="lbl">{{ section.settings.slide_1_label }}</span><span class="val"><strong>{{ section.settings.slide_1_price }}</strong><s>{{ section.settings.slide_1_compare }}</s></span><span class="cut">{{ section.settings.slide_1_badge }}</span></div>
+        </div>
+        <div class="hslide hs2" data-n="2">
+          <span class="hp p-tbtl a d1" role="img" aria-label="{{ section.settings.slide_2_alt | escape }}"></span>
+          <span class="hp p-kbtl b d2" role="img" aria-label="{{ section.settings.slide_1_alt | escape }}"></span>
+          <div class="glass-2 ptag"><span class="lbl">{{ section.settings.slide_2_label }}</span><span class="val"><strong>{{ section.settings.slide_2_price }}</strong><s>{{ section.settings.slide_2_compare }}</s></span><span class="cut">{{ section.settings.slide_2_badge }}</span></div>
+        </div>
+        <div class="hslide hs3" data-n="3">
+          <span class="hp p-tbtl a d1" role="img" aria-label="{{ section.settings.slide_2_alt | escape }}"></span>
+          <span class="hp p-mbtl b d2" role="img" aria-label="{{ section.settings.slide_3_alt | escape }}"></span>
+          <span class="hp p-kbtl c d3" role="img" aria-label="{{ section.settings.slide_1_alt | escape }}"></span>
+          <div class="glass-2 ptag"><span class="lbl">{{ section.settings.slide_3_label }}</span><span class="val"><strong>{{ section.settings.slide_3_price }}</strong><s>{{ section.settings.slide_3_compare }}</s></span><span class="cut">{{ section.settings.slide_3_badge }}</span></div>
+        </div>
+      </div>
+      <div class="hdots" id="hdots">
+        <button type="button" class="on" aria-label="Show 1 product"></button>
+        <button type="button" aria-label="Show 2 products"></button>
+        <button type="button" aria-label="Show 3 products"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane hero",
+  "tag": "section",
+  "class": "purelane-section",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Clean<br>That<br><span class=\"lime\">Lasts</span>" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it." },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Shop now" },
+    { "type": "url", "id": "primary_url", "label": "Primary button link", "default": "/#shop" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "How it works" },
+    { "type": "url", "id": "secondary_url", "label": "Secondary button link", "default": "/#how" },
+    { "type": "text", "id": "badges_label", "label": "Badges aria label", "default": "Product promises" },
+    { "type": "text", "id": "slide_1_alt", "label": "Slide 1 image label", "default": "Purelane foaming kitchen cleaner spray bottle" },
+    { "type": "text", "id": "slide_1_label", "label": "Slide 1 label", "default": "Single bottle" },
+    { "type": "text", "id": "slide_1_price", "label": "Slide 1 price", "default": "₹200" },
+    { "type": "text", "id": "slide_1_compare", "label": "Slide 1 compare price", "default": "₹299" },
+    { "type": "text", "id": "slide_1_badge", "label": "Slide 1 badge", "default": "33% off" },
+    { "type": "text", "id": "slide_2_alt", "label": "Slide 2 image label", "default": "Purelane tap cleaner and limescale remover spray bottle" },
+    { "type": "text", "id": "slide_2_label", "label": "Slide 2 label", "default": "Any 2 products" },
+    { "type": "text", "id": "slide_2_price", "label": "Slide 2 price", "default": "₹349" },
+    { "type": "text", "id": "slide_2_compare", "label": "Slide 2 compare price", "default": "₹598" },
+    { "type": "text", "id": "slide_2_badge", "label": "Slide 2 badge", "default": "Save ₹249" },
+    { "type": "text", "id": "slide_3_alt", "label": "Slide 3 image label", "default": "Purelane copper, bronze and brass cleaner pump bottle" },
+    { "type": "text", "id": "slide_3_label", "label": "Slide 3 label", "default": "Any 3 products" },
+    { "type": "text", "id": "slide_3_price", "label": "Slide 3 price", "default": "₹499" },
+    { "type": "text", "id": "slide_3_compare", "label": "Slide 3 compare price", "default": "₹897" },
+    { "type": "text", "id": "slide_3_badge", "label": "Slide 3 badge", "default": "Save ₹398" }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Promise badge",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Desktop text", "default": "Plant<br>powered" },
+        { "type": "text", "id": "short_text", "label": "Mobile text", "default": "Plant powered" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane hero",
+      "blocks": [
+        { "type": "badge", "settings": { "text": "Plant<br>powered", "short_text": "Plant powered" } },
+        { "type": "badge", "settings": { "text": "Safe for<br>kids & pets", "short_text": "Kids & pet safe" } },
+        { "type": "badge", "settings": { "text": "Zero harsh<br>chemicals", "short_text": "Zero harsh chem" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

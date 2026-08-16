@@ -1,0 +1,11 @@
+{{ 'purelane-homepage.css' | asset_url | stylesheet_tag }}
+<script>
+  window.PurelaneHomepageAssetUrl = {{ 'purelane-homepage.js' | asset_url | json }};
+  if (!window.PurelaneHomepageLoading) {
+    window.PurelaneHomepageLoading = true;
+    var purelaneScript = document.createElement('script');
+    purelaneScript.src = window.PurelaneHomepageAssetUrl;
+    purelaneScript.defer = true;
+    document.head.appendChild(purelaneScript);
+  }
+</script>

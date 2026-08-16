@@ -1,0 +1,43 @@
+{% liquid
+  assign product = product_card_product
+  assign art = fallback_art | default: 'p-kitchen'
+  assign badge = badge | default: 'Best seller'
+  assign rating = rating | default: '4.8'
+  assign review_count = review_count | default: '237'
+  assign title = fallback_title | default: product.title | default: 'Purelane cleaner'
+  assign url = product.url | default: '#'
+%}
+<article class="glass card rv">
+  <a class="shot" href="{{ url }}" aria-label="{{ title | escape }}">
+    <span class="pill">{{ badge }}</span>
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 420 | image_tag: loading: 'lazy', widths: '220, 320, 420', alt: product.featured_image.alt | default: title }}
+    {% else %}
+      {% render 'purelane-product-art', art: art, label: title %}
+    {% endif %}
+  </a>
+  <h4><a href="{{ url }}">{{ title }}</a></h4>
+  <div class="rate"><b>&#9733; {{ rating }}</b> · {{ review_count }} reviews</div>
+  <div class="pr">
+    {% if product %}
+      <strong>{{ product.price | money_without_trailing_zeros }}</strong>
+      {% if product.compare_at_price > product.price %}
+        <s>{{ product.compare_at_price | money_without_trailing_zeros }}</s>
+        {% assign saving = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+        <em>{{ saving }}% off</em>
+      {% endif %}
+    {% else %}
+      <strong>₹200</strong><s>₹299</s><em>33% off</em>
+    {% endif %}
+  </div>
+  {% if product and product.available %}
+    <form method="post" action="{{ routes.cart_add_url }}">
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <button class="btn btn-ghost btn-sm" type="submit">Add to cart</button>
+    </form>
+  {% elsif product %}
+    <button class="btn btn-ghost btn-sm" type="button" disabled>Sold out</button>
+  {% else %}
+    <a class="btn btn-ghost btn-sm" href="#shop">Add to cart</a>
+  {% endif %}
+</article>

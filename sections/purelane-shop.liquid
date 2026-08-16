@@ -1,0 +1,74 @@
+{% render 'purelane-assets' %}
+
+<section class="sec" id="shop" data-scene="3">
+  <div class="wrap">
+    <div class="panel-head rv">
+      <span class="kicker">{{ section.settings.kicker }}</span>
+      <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+      <div class="rule"><i></i>{% render 'purelane-leaf-icon' %}<i></i></div>
+    </div>
+    <div class="shelf">
+      {% if section.settings.collection != blank and section.settings.collection.products_count > 0 %}
+        {% for product in section.settings.collection.products limit: section.settings.products_to_show %}
+          {% liquid
+            assign index = forloop.index0
+            assign badge = 'Best seller'
+            assign art = 'p-kitchen'
+            assign reviews = 237
+            if section.blocks[index]
+              assign badge = section.blocks[index].settings.badge
+              assign art = section.blocks[index].settings.art_class
+              assign reviews = section.blocks[index].settings.review_count
+            endif
+          %}
+          {% render 'purelane-product-card', product_card_product: product, fallback_art: art, badge: badge, review_count: reviews %}
+        {% endfor %}
+      {% else %}
+        {% for block in section.blocks %}
+          {% render 'purelane-product-card', fallback_title: block.settings.fallback_title, fallback_art: block.settings.art_class, badge: block.settings.badge, review_count: block.settings.review_count %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane shop grid",
+  "tag": "section",
+  "class": "purelane-section",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Bestsellers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved by 30,000 homes" },
+    { "type": "collection", "id": "collection", "label": "Product collection" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 4, "max": 8, "step": 1, "default": 8 }
+  ],
+  "blocks": [
+    {
+      "type": "product_meta",
+      "name": "Fallback/card meta",
+      "settings": [
+        { "type": "text", "id": "fallback_title", "label": "Fallback title", "default": "Tap cleaner & limescale remover" },
+        { "type": "text", "id": "badge", "label": "Badge", "default": "Best seller" },
+        { "type": "text", "id": "art_class", "label": "Fallback art class", "default": "p-tap" },
+        { "type": "text", "id": "review_count", "label": "Review count", "default": "237" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane shop grid",
+      "blocks": [
+        { "type": "product_meta", "settings": { "fallback_title": "Tap cleaner & limescale remover", "badge": "Best seller", "art_class": "p-tap", "review_count": "237" } },
+        { "type": "product_meta", "settings": { "fallback_title": "Kitchen cleaner, foaming", "badge": "Best seller", "art_class": "p-kitchen", "review_count": "254" } },
+        { "type": "product_meta", "settings": { "fallback_title": "Copper, bronze & brass cleaner", "badge": "Top rated", "art_class": "p-metal", "review_count": "231" } },
+        { "type": "product_meta", "settings": { "fallback_title": "Washing machine cleaner & descaler", "badge": "New", "art_class": "p-wm", "review_count": "183" } },
+        { "type": "product_meta", "settings": { "fallback_title": "Laundry detergent", "badge": "Best seller", "art_class": "p-laundry", "review_count": "211" } },
+        { "type": "product_meta", "settings": { "fallback_title": "Organic dishwash liquid gel", "badge": "Gentle", "art_class": "p-dish", "review_count": "198" } },
+        { "type": "product_meta", "settings": { "fallback_title": "Non-toxic toilet cleaner", "badge": "Bathroom", "art_class": "p-toilet", "review_count": "176" } },
+        { "type": "product_meta", "settings": { "fallback_title": "Natural herbal floor cleaner", "badge": "Pet safe", "art_class": "p-floor", "review_count": "205" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

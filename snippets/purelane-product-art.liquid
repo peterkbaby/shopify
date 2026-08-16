@@ -1,0 +1,5 @@
+{% liquid
+  assign art = art | default: 'p-kitchen'
+  assign label = label | default: 'Purelane product'
+%}
+<span class="pimg {{ art }}" role="img" aria-label="{{ label | escape }}"></span>
